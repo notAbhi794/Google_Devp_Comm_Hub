@@ -19,7 +19,6 @@ def home():
 # Route to handle form submission
 @app.route('/predict', methods=['POST'])
 def predict():
-    try:
         # Get form data
         features = [float(x) for x in request.form.values()]
         final_features = np.array(features).reshape(1, -1)
@@ -33,10 +32,6 @@ def predict():
 
         return render_template('Logistic_regression_GDG.html', prediction_text=output_text)
     
-    
-
-    except Exception as e:
-        return render_template('Logistic_regression_GDG.html', prediction_text=f"Error: {e}")
 
 if __name__ == "__main__":
     app.run(debug=True)
